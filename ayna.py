@@ -34,5 +34,7 @@ for y in sorted(dosyalar):
         hedef.write_bytes(al(y)); yeni += 1
 (SITE / "katalog.json").write_bytes(katalog)
 (SITE / "marketler.json").write_bytes(marketler)
+try: (SITE / "urunler.json").write_bytes(al("urunler.json"))      # broşürde ürün arama (yoksa aynanın gerisi aksamasın)
+except Exception as e: print(f"urunler.json alinamadi: {e}")
 (SITE / ".nojekyll").touch()
 print(f"{len(dosyalar)} dosya, {yeni} yeni indirildi")
